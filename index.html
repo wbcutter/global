@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《Vũ Khúc Nghịch Quang》 — 逆光之舞</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts hỗ trợ tiếng Việt đẹp & mang âm hưởng thư pháp / gothic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --crimson: #dc2626;
+      --crimson-glow: rgba(220, 38, 38, 0.55);
+      --blood-dark: #450a0a;
+      --obsidian: #060608;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--obsidian);
+      color: #e5e5e5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Font chữ nghệ thuật cho tiêu đề thủy tinh */
+    .calligraphy-title {
+      font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, rgba(255, 255, 255, 0.45) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(255, 255, 255, 0.28)) drop-shadow(0 0 24px rgba(220, 38, 38, 0.35));
+      letter-spacing: 0.03em;
+    }
+
+    .serif-lyric {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Hiệu ứng nền sương mù & viền tối (Vignette) */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 25%, rgba(3, 3, 5, 0.78) 75%, rgba(0, 0, 0, 0.96) 100%);
+      z-index: 2;
+    }
+
+    /* Hiệu ứng Scanlines & Glitch Hệ Thống */
+    .system-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.32) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.04),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.04)
+      );
+      background-size: 100% 3px, 6px 100%;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    body.system-glitch-active .system-scanlines {
+      opacity: 1;
+    }
+
+    body.system-glitch-active .glitch-target {
+      animation: textGlitch 3.5s infinite;
+    }
+
+    @keyframes textGlitch {
+      0%, 92%, 100% {
+        text-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+        transform: translate(0, 0);
+      }
+      93% {
+        text-shadow: -2px 0 #ff003c, 2px 0 #00f0ff;
+        transform: translate(-1px, 1px);
+      }
+      94% {
+        text-shadow: 2px 0 #ff003c, -2px 0 #00f0ff;
+        transform: translate(2px, -1px);
+      }
+      95% {
+        text-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+        transform: translate(0, 0);
+      }
+      97% {
+        text-shadow: -3px 0 #dc2626, 3px 0 #94a3b8;
+        transform: translate(-2px, 0);
+      }
+    }
+
+    /* Thẻ kính mờ Gothic */
+    .gothic-glass {
+      background: linear-gradient(145deg, rgba(18, 14, 18, 0.78) 0%, rgba(10, 9, 12, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hào quang Trăng Máu xoay quanh ảnh bìa */
+    .blood-moon-aura {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+    }
+
+    .is-playing .blood-moon-aura {
+      box-shadow: 0 0 45px rgba(220, 38, 38, 0.48), 0 0 90px rgba(153, 27, 27, 0.3);
+      animation: bloodPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bloodPulse {
+      0%, 100% {
+        box-shadow: 0 0 38px rgba(220, 38, 38, 0.45), 0 0 80px rgba(127, 29, 29, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 60px rgba(239, 68, 68, 0.7), 0 0 115px rgba(185, 28, 28, 0.45);
+      }
+    }
+
+    /* Thanh trượt tiến trình & âm lượng */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #dc2626;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.9);
+      margin-top: -4.5px;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]:hover::-webkit-slider-thumb {
+      transform: scale(1.25);
+    }
+
+    /* Custom Scrollbar cho khung lời bài hát */
+    .lyrics-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .lyrics-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 999px;
+    }
+    .lyrics-scroll::-webkit-scrollbar-thumb {
+      background: rgba(220, 38, 38, 0.35);
+      border-radius: 999px;
+    }
+    .lyrics-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(220, 38, 38, 0.65);
+    }
+
+    /* Hiệu ứng kim đồng hồ tích tắc */
+    @keyframes clockTick {
+      0%, 49% { opacity: 0.35; transform: scale(0.96); }
+      50%, 100% { opacity: 1; transform: scale(1.04); }
+    }
+    .is-playing .clock-tick-indicator {
+      animation: clockTick 0.75s infinite;
+    }
+
+    .lyric-section {
+      transition: all 0.3s ease;
+      border-left: 2px solid transparent;
+    }
+    .lyric-section:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-left-color: rgba(220, 38, 38, 0.5);
+    }
+    .lyric-section.active-section {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.14) 0%, transparent 100%);
+      border-left-color: #ef4444;
+    }
+  </style>
+</head>
+<body class="selection:bg-red-900/60 selection:text-white">
+
+  <!-- Canvas hạt tro tàn, sương mù và vòng tròn trăng máu -->
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="vignette-overlay"></div>
+  <div class="system-scanlines"></div>
+
+  <!-- Thanh thông báo nổi (Toast) thay thế hoàn toàn alert() -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-[-10px]">
+    <div id="toastText" class="px-4 py-2.5 rounded-full bg-zinc-900/95 border border-red-500/40 text-xs sm:text-sm text-zinc-100 shadow-2xl backdrop-blur-md flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+      <span id="toastMessage">Thông báo hệ thống</span>
+    </div>
+  </div>
+
+  <!-- Giao diện chính -->
+  <main id="appContainer" class="relative z-10 min-h-screen flex flex-col justify-between max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+    
+    <!-- Header bar: Trạng thái phòng thi & Nút tiện ích -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-red-950/60 border border-red-500/30 flex items-center justify-center shadow-inner">
+          <!-- Icon Quạ / Mặt trăng -->
+          <svg class="w-5 h-5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            <path d="M19 3v4M21 5h-4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-red-400/90 font-semibold">Vô Hạn Lưu • Hệ Thống 001</span>
+            <span id="statusBadge" class="px-2 py-0.5 text-[10px] rounded-full bg-zinc-800/90 text-zinc-400 border border-white/10">Sẵn sàng</span>
+          </div>
+          <p class="text-xs text-zinc-400">Cảm hứng: Toàn Cầu Thi Đại Học • C-Indie × Dark J-Rock</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Nút bật/tắt hiệu ứng Glitch Hệ Thống -->
+        <button id="glitchToggleBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-red-950/40 text-zinc-300 hover:text-red-200 border border-white/10 hover:border-red-500/40 transition flex items-center gap-1.5" title="Bật/tắt hiệu ứng nhiễu sóng hệ thống">
+          <svg class="w-3.5 h-3.5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Chế độ Hệ Thống</span>
+        </button>
+
+        <!-- Nút ẩn/hiện lời bài hát trên mobile hoặc thu gọn -->
+        <button id="toggleLyricsBtn" type="button" class="lg:hidden px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 transition">
+          Lời bài hát
+        </button>
+      </div>
+    </header>
+
+    <!-- Khu vực nội dung chính: Cột trái (Trình phát + Visualizer) & Cột phải (Lời bài hát) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto py-5 items-stretch">
+      
+      <!-- CỘT TRÁI: TRÌNH PHÁT NHẠC & VISUALIZER -->
+      <section class="lg:col-span-5 flex flex-col justify-between gothic-glass rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+        <!-- Ánh sáng đỏ mờ phía trên thẻ -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Khung ảnh bìa & Sóng âm tròn Trăng Máu -->
+        <div class="relative flex flex-col items-center justify-center pt-2 pb-4">
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+            <!-- Canvas sóng âm bao quanh ảnh bìa -->
+            <canvas id="visualizerCanvas" class="absolute inset-0 w-full h-full pointer-events-none scale-125"></canvas>
+            
+            <!-- Ảnh bìa trăng máu & con quạ -->
+            <div class="blood-moon-aura relative w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden border-2 border-red-500/40 shadow-2xl bg-zinc-950">
+              <img 
+                id="coverImage"
+                src="https://raw.githubusercontent.com/wbcutter/gada/main/night.webp"
+                alt="Bìa ca khúc Vũ Khúc Nghịch Quang - Con quạ dưới ánh trăng máu"
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-red-950/20 pointer-events-none"></div>
+            </div>
+
+            <!-- Nhãn nhịp tích tắc -->
+            <div class="clock-tick-indicator absolute -bottom-1 px-3 py-1 rounded-full bg-zinc-950/90 border border-red-500/30 text-[10px] tracking-widest uppercase text-red-300/90 shadow-lg flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+              <span>TICK • TOCK • 160 BPM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tên ca khúc thư pháp trắng thủy tinh -->
+        <div class="text-center mt-2 mb-5">
+          <p class="text-xs tracking-[0.35em] text-red-400/85 uppercase mb-1 font-medium">逆 光 之 舞</p>
+          <h1 class="calligraphy-title glitch-target text-3xl sm:text-4xl font-bold leading-tight py-1">
+            Vũ Khúc Nghịch Quang
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1 italic serif-lyric">
+            “Trò chơi mở màn rồi… cười lên đi chứ.”
+          </p>
+        </div>
+
+        <!-- Thanh sóng âm ngang (Equalizer bars) -->
+        <div class="w-full h-10 mb-3 flex items-end justify-center gap-1 px-2" id="eqBarContainer" aria-hidden="true"></div>
+
+        <!-- Thanh tiến trình (Progress Bar) -->
+        <div class="space-y-1.5 mb-5">
+          <div class="relative flex items-center">
+            <input 
+              id="seekSlider" 
+              type="range" 
+              min="0" 
+              max="100" 
+              value="0" 
+              step="0.1"
+              aria-label="Thanh tua thời gian bài hát"
+              class="w-full z-10"
+            />
+          </div>
+          <div class="flex justify-between text-[11px] font-mono text-zinc-400">
+            <span id="currentTimeLabel">00:00</span>
+            <span id="durationLabel">--:--</span>
+          </div>
+        </div>
+
+        <!-- Bộ điều khiển chính (Controls) -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <!-- Nút lặp lại (Loop) -->
+          <button id="loopBtn" type="button" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white border border-white/5 transition" title="Lặp lại vòng lặp vô tận">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 22l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 13v1a4 4 0 0 1-4 4H3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Nút lùi 10 giây -->
+          <button id="rewindBtn" type="button" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/5 transition" title="Lùi 10 giây">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Nút Phát / Tạm dừng (Play / Pause) -->
+          <button id="playPauseBtn" type="button" class="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 via-red-700 to-red-950 hover:from-red-500 hover:to-red-900 text-white shadow-[0_0_30px_rgba(220,38,38,0.5)] border border-red-400/40 flex items-center justify-center transition transform active:scale-95" title="Phát / Tạm dừng (Phím Space)">
+            <svg id="playIcon" class="w-7 h-7 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pauseIcon" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+
+          <!-- Nút tiến 10 giây -->
+          <button id="forwardBtn" type="button" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/5 transition" title="Tua tới 10 giây">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 17l5-5-5-5M6 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Điều chỉnh âm lượng -->
+          <div class="relative flex items-center gap-1.5 bg-white/5 px-2.5 py-2 rounded-2xl border border-white/5">
+            <button id="muteBtn" type="button" class="text-zinc-300 hover:text-white transition" title="Tắt / Mở tiếng">
+              <svg id="volHighIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <svg id="volMuteIcon" class="w-5 h-5 hidden text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.85" aria-label="Âm lượng" class="w-14 sm:w-16" />
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: BẢNG CA TỪ TƯƠNG TÁC (INTERACTIVE LYRICS) -->
+      <section id="lyricsPanel" class="lg:col-span-7 gothic-glass rounded-3xl p-5 sm:p-7 flex flex-col max-h-[640px]">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-zinc-100 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <span>Văn Bản Hồ Sơ: Ca Từ</span>
+            </h2>
+            <p class="text-xs text-zinc-400">Nhấn vào từng phân đoạn để nhảy tới mốc thời gian tương ứng</p>
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-red-950/50 border border-red-500/20 text-red-300 font-mono">
+            NGHỊCH QUANG • 001×A
+          </span>
+        </div>
+
+        <!-- Danh sách các đoạn lời bài hát -->
+        <div id="lyricsContainer" class="lyrics-scroll overflow-y-auto pr-2 space-y-5 flex-1">
+          
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.00">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Intro — Hộp nhạc lệch nhịp]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Khởi đầu</span>
+            </div>
+            <p class="text-xs italic text-zinc-400 mb-2">(Tiếng dây cót hộp nhạc vang lên lanh lảnh hơi lạc nhịp, đồng hồ quả lắc tick-tock giật giật...)</p>
+            <p class="serif-lyric text-lg sm:text-xl text-zinc-200 leading-relaxed">
+              Một vòng lặp lại bắt đầu rồi…<br/>
+              Cười lên đi chứ, trò chơi mở màn rồi.
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.08">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Verse 1 — Trò hề trong lồng kính]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Phân đoạn I</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-zinc-200 leading-relaxed">
+              Có chiếc đài mục nát phát bài hát ngây ngô<br/>
+              Kẻ nằm quay mặt vào vách, kẻ khoác áo đứng trông<br/>
+              Người chia bài giấu mặt vẽ những nét đứt cong<br/>
+              Bảo rằng: “Ai bước trượt chân, kẻ đó sẽ biến mất!”<br/><br/>
+              Hắn cầm mảnh sắt nhọn rạch lên một dấu vết<br/>
+              Đổi lấy vài đồng xu rẻ mạt để mua thêm thời gian<br/>
+              Chúng ta diễn vở kịch của bầy rối lang thang<br/>
+              Nhưng con rối này… quên mất cách sợ hãi rồi!
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.22">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Pre-Chorus — Bản năng nhận diện]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Tiền điệp khúc</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-zinc-200 leading-relaxed">
+              Tẩy xóa đi một cái tên, chỉ mất ba giây<br/>
+              Xóa cả ánh mắt ngày xưa từng chạm nhau nơi ngưỡng cửa<br/>
+              Thế nhưng tại sao giữa căn phòng không có lửa<br/>
+              Ta vẫn nhận ra mùi khói súng trên vạt áo của người?<br/>
+              <span class="text-red-300 italic">…Thật nực cười.</span>
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.32">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Chorus 1 — Khiêu vũ giữa bầy quái vật]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Điệp khúc I</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-white font-semibold leading-relaxed">
+              Nào, cùng khiêu vũ trên đầu ngọn sóng lạnh căm!<br/>
+              Cầm tay nhau nhảy qua chiếc bẫy giăng đầy máu<br/>
+              Ngươi muốn thấy nỗi kinh hoàng trong mắt ta sao?<br/>
+              Xin lỗi nhé, ta chỉ thấy một bàn tiệc hoang tàn!<br/><br/>
+              Vặn ngược kim đồng hồ, giật đứt những sợi dây<br/>
+              Hai kẻ điên chẳng buồn nhớ mình từng là ai nữa<br/>
+              Cứ đạp đổ thành trì, thiêu rụi từng cánh cửa<br/>
+              Luật lệ sinh ra… chỉ để ta bẻ gãy làm đôi!
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.46">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Verse 2 — Nghịch lý của sự lãng quên]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Phân đoạn II</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-zinc-200 leading-relaxed">
+              Những con búp bê mở mắt ngồi đợi dưới bóng râm<br/>
+              Kẻ chui vào mặt gương tìm bóng hình người cũ<br/>
+              Có con thuyền mắc cạn giữa mùa đông ngái ngủ<br/>
+              Chờ đợi bầy linh hồn trắng muốt bay qua…<br/><br/>
+              Ngươi phạt ta bằng bóng tối, bằng những vết cắt da<br/>
+              Nhưng người kia cứ đứng chắn trước lằn ranh đỏ rực<br/>
+              Hắn đưa cổ tay ra, giễu cợt sự bất lực:<br/>
+              “Có ngon thì cắn đi, xem ai gục ngã trước nào?”
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.58">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Pre-Chorus — Vết sẹo sau lớp khăn]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Tiền điệp khúc II</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-zinc-200 leading-relaxed">
+              Dưới lớp khăn len xám giấu kín những vết thương<br/>
+              Bên vành tai lóe lên một tia sáng bạc<br/>
+              “Đừng nhắm mắt lại… nhìn ta đi chứ!”<br/>
+              Ta không đến đây để tìm kiếm sự cứu rỗi<br/>
+              Ta quay lại vùng đất chết này…<br/>
+              Chỉ để lặp lại một thói quen!
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.67">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Chorus 2 — Cơn bão phản nghịch]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Điệp khúc II</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-white font-semibold leading-relaxed">
+              Nào, cùng khiêu vũ trên đầu ngọn sóng lạnh căm!<br/>
+              Cầm tay nhau nhảy qua chiếc bẫy giăng đầy máu<br/>
+              Ngươi muốn thấy nỗi kinh hoàng trong mắt ta sao?<br/>
+              Xin lỗi nhé, ta chỉ thấy một bàn tiệc hoang tàn!<br/><br/>
+              Vặn ngược kim đồng hồ, giật đứt những sợi dây<br/>
+              Hai kẻ điên chẳng buồn nhớ mình từng là ai nữa<br/>
+              Cứ đạp đổ thành trì, thiêu rụi từng cánh cửa<br/>
+              Luật lệ sinh ra… chỉ để ta bẻ gãy làm đôi!
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.78">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-400">[Bridge — Khoảnh khắc tĩnh lặng trước khi nổ tung]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Cao trào</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-zinc-200 leading-relaxed">
+              Ngươi giấu đôi mắt của ta nơi đáy sâu<br/>
+              Bắt ta nhìn nhân gian bằng con ngươi của loài máy móc<br/>
+              Nhưng ngươi quên mất rằng…<br/>
+              Trái tim không hoạt động bằng những dòng lệnh khô khốc.<br/><br/>
+              Nếu phải quên đi một vạn lần<br/>
+              Thì một vạn linh một lần… ta vẫn sẽ tìm thấy người!<br/>
+              <span class="text-red-400 font-bold tracking-wider">BẮN ĐI!</span>
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.87">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-300/90">[Final Chorus — Giải thoát & Rực rỡ]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Khải hoàn</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-amber-50 leading-relaxed">
+              Ngọn tháp màu trắng gục ngã giữa rừng thông!<br/>
+              Hàng ngàn con người thức tỉnh sau cơn ác mộng<br/>
+              Không còn tiếng đếm ngược, không còn những chiếc lồng<br/>
+              Trò chơi kết thúc rồi, kẻ điều khiển ơi!<br/><br/>
+              Ngoảnh mặt nhìn lại sau lớp khói bụi rơi<br/>
+              Hai bóng lưng sóng đôi bước ra bờ cát ấm<br/>
+              Gió gặp núi phải ngừng, thuyền trôi xa phải đỗ<br/>
+              Trần thế bao la thế này…<br/>
+              <span class="text-amber-200 font-semibold">Tìm được nhau là đủ rồi!</span>
+            </p>
+          </div>
+
+          <div class="lyric-section p-3.5 rounded-2xl cursor-pointer" data-ratio="0.95">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">[Outro — Bình minh lên rồi]</span>
+              <span class="text-[11px] font-mono text-zinc-500">Vĩ thanh</span>
+            </div>
+            <p class="serif-lyric text-lg sm:text-xl text-zinc-300 italic leading-relaxed">
+              Này… mượn một que diêm đi.<br/>
+              Bình minh lên rồi.
+            </p>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500">
+      <span>Phím tắt: Nhấn <kbd class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-white/10">Space</kbd> để Phát/Dừng • Nhấn vào từng đoạn lời để tua nhanh</span>
+      <span>《Vũ Khúc Nghịch Quang》 • Kho lưu trữ: wbcutter/gada</span>
+    </footer>
+  </main>
+
+  <!-- Thẻ Audio chính thức sử dụng Raw GitHub URL -->
+  <audio id="audioPlayer" preload="metadata" crossorigin="anonymous">
+    <source src="https://raw.githubusercontent.com/wbcutter/gada/main/night.mp3" type="audio/mpeg" />
+    <source src="https://github.com/wbcutter/gada/raw/main/night.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    /**
+     * Khởi tạo toàn bộ logic trình phát nhạc, Web Audio Visualizer & Hiệu ứng hạt Gothic
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Các phần tử DOM chính
+      const audio = document.getElementById('audioPlayer');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const seekSlider = document.getElementById('seekSlider');
+      const currentTimeLabel = document.getElementById('currentTimeLabel');
+      const durationLabel = document.getElementById('durationLabel');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const muteBtn = document.getElementById('muteBtn');
+      const volHighIcon = document.getElementById('volHighIcon');
+      const volMuteIcon = document.getElementById('volMuteIcon');
+      const loopBtn = document.getElementById('loopBtn');
+      const rewindBtn = document.getElementById('rewindBtn');
+      const forwardBtn = document.getElementById('forwardBtn');
+      const statusBadge = document.getElementById('statusBadge');
+      const glitchToggleBtn = document.getElementById('glitchToggleBtn');
+      const toggleLyricsBtn = document.getElementById('toggleLyricsBtn');
+      const lyricsPanel = document.getElementById('lyricsPanel');
+      const coverImage = document.getElementById('coverImage');
+      const eqBarContainer = document.getElementById('eqBarContainer');
+      const lyricSections = document.querySelectorAll('.lyric-section');
+
+      // Fallback ảnh bìa nếu link raw đầu tiên gặp sự cố
+      coverImage.addEventListener('error', () => {
+        if (!coverImage.dataset.retried) {
+          coverImage.dataset.retried = 'true';
+          coverImage.src = 'https://github.com/wbcutter/gada/raw/main/night.webp';
+        }
+      });
+
+      // Fallback nguồn âm thanh nếu gặp lỗi tải
+      audio.addEventListener('error', () => {
+        if (!audio.dataset.retried) {
+          audio.dataset.retried = 'true';
+          audio.src = 'https://github.com/wbcutter/gada/raw/main/night.mp3';
+          audio.load();
+          showToast('Đang chuyển sang máy chủ dự phòng...');
+        } else {
+          statusBadge.textContent = 'Lỗi kết nối';
+          showToast('Không thể tải tệp âm thanh từ GitHub.');
+        }
+      });
+
+      // Hàm hiển thị thông báo nổi (thay thế alert)
+      let toastTimeout;
+      function showToast(msg) {
+        const toastBox = document.getElementById('toastBox');
+        const toastMessage = document.getElementById('toastMessage');
+        toastMessage.textContent = msg;
+        toastBox.classList.remove('opacity-0', 'translate-y-[-10px]');
+        toastBox.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBox.classList.add('opacity-0', 'translate-y-[-10px]');
+          toastBox.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      // Định dạng giây sang mm:ss
+      function formatTime(seconds) {
+        if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      // Tạo các thanh Equalizer ngang
+      const NUM_BARS = 32;
+      const eqBars = [];
+      for (let i = 0; i < NUM_BARS; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'w-1 sm:w-1.5 rounded-full bg-gradient-to-t from-red-800 via-red-500 to-zinc-200 transition-all duration-75';
+        bar.style.height = '14%';
+        eqBarContainer.appendChild(bar);
+        eqBars.push(bar);
+      }
+
+      // Thiết lập Web Audio API Analyser (có cơ chế fallback mượt nếu trình duyệt chặn CORS)
+      let audioCtx = null;
+      let analyser = null;
+      let dataArray = null;
+      let audioSourceConnected = false;
+
+      function initWebAudio() {
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return;
+        }
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          const bufferLength = analyser.frequencyBinCount;
+          dataArray = new Uint8Array(bufferLength);
+
+          const source = audioCtx.createMediaElementSource(audio);
+          source.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          audioSourceConnected = true;
+        } catch (err) {
+          // Fallback sang hiệu ứng sóng mô phỏng theo nhịp nhạc
+          audioSourceConnected = false;
+        }
+      }
+
+      // Cập nhật giao diện khi Phát / Dừng
+      function updatePlayStateUI(isPlaying) {
+        if (isPlaying) {
+          document.body.classList.add('is-playing');
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          statusBadge.textContent = 'Đang phát';
+          statusBadge.className = 'px-2 py-0.5 text-[10px] rounded-full bg-red-950/90 text-red-300 border border-red-500/40';
+        } else {
+          document.body.classList.remove('is-playing');
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+          statusBadge.textContent = 'Tạm dừng';
+          statusBadge.className = 'px-2 py-0.5 text-[10px] rounded-full bg-zinc-800/90 text-zinc-400 border border-white/10';
+        }
+      }
+
+      // Hàm chuyển đổi Phát / Dừng
+      async function togglePlay() {
+        initWebAudio();
+        try {
+          if (audio.paused) {
+            await audio.play();
+            updatePlayStateUI(true);
+          } else {
+            audio.pause();
+            updatePlayStateUI(false);
+          }
+        } catch (error) {
+          showToast('Trình duyệt yêu cầu tương tác để phát âm thanh.');
+        }
+      }
+
+      playPauseBtn.addEventListener('click', togglePlay);
+
+      // Sự kiện metadata & tiến trình thời gian
+      audio.addEventListener('loadedmetadata', () => {
+        durationLabel.textContent = formatTime(audio.duration);
+        seekSlider.max = audio.duration;
+      });
+
+      let isSeeking = false;
+      seekSlider.addEventListener('input', () => {
+        isSeeking = true;
+        currentTimeLabel.textContent = formatTime(Number(seekSlider.value));
+      });
+
+      seekSlider.addEventListener('change', () => {
+        audio.currentTime = Number(seekSlider.value);
+        isSeeking = false;
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!isSeeking && Number.isFinite(audio.duration)) {
+          seekSlider.value = audio.currentTime;
+          currentTimeLabel.textContent = formatTime(audio.currentTime);
+          durationLabel.textContent = formatTime(audio.duration);
+          highlightActiveLyric(audio.currentTime / audio.duration);
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        if (!audio.loop) {
+          updatePlayStateUI(false);
+          showToast('Vòng lặp đã kết thúc. Bình minh lên rồi.');
+        }
+      });
+
+      // Tự động đánh dấu phân đoạn lời bài hát tương ứng với tiến độ
+      function highlightActiveLyric(progressRatio) {
+        let activeIdx = 0;
+        lyricSections.forEach((sec, idx) => {
+          const ratio = parseFloat(sec.dataset.ratio || '0');
+          if (progressRatio >= ratio) {
+            activeIdx = idx;
+          }
+        });
+        lyricSections.forEach((sec, idx) => {
+          if (idx === activeIdx) {
+            sec.classList.add('active-section');
+          } else {
+            sec.classList.remove('active-section');
+          }
+        });
+      }
+
+      // Cho phép nhấn vào từng đoạn lời bài hát để nhảy tới đoạn nhạc đó
+      lyricSections.forEach((sec) => {
+        sec.addEventListener('click', () => {
+          const ratio = parseFloat(sec.dataset.ratio || '0');
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = audio.duration * ratio;
+            if (audio.paused) togglePlay();
+            const title = sec.querySelector('span')?.textContent || 'Phân đoạn';
+            showToast(`Chuyển tới: ${title}`);
+          } else {
+            togglePlay();
+          }
+        });
+      });
+
+      // Tua tới / lùi 10s
+      rewindBtn.addEventListener('click', () => {
+        audio.currentTime = Math.max(0, audio.currentTime - 10);
+      });
+
+      forwardBtn.addEventListener('click', () => {
+        if (Number.isFinite(audio.duration)) {
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+        }
+      });
+
+      // Bật / tắt Loop (Vòng lặp vô tận)
+      loopBtn.addEventListener('click', () => {
+        audio.loop = !audio.loop;
+        if (audio.loop) {
+          loopBtn.classList.add('text-red-400', 'bg-red-950/50', 'border-red-500/40');
+          loopBtn.classList.remove('text-zinc-400', 'bg-white/5');
+          showToast('Đã kích hoạt: Vòng lặp vô tận');
+        } else {
+          loopBtn.classList.remove('text-red-400', 'bg-red-950/50', 'border-red-500/40');
+          loopBtn.classList.add('text-zinc-400', 'bg-white/5');
+          showToast('Đã tắt vòng lặp');
+        }
+      });
+
+      // Điều chỉnh âm lượng & Mute
+      audio.volume = Number(volumeSlider.value);
+      volumeSlider.addEventListener('input', () => {
+        audio.volume = Number(volumeSlider.value);
+        audio.muted = audio.volume === 0;
+        updateVolumeIcon();
+      });
+
+      muteBtn.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        updateVolumeIcon();
+      });
+
+      function updateVolumeIcon() {
+        if (audio.muted || audio.volume === 0) {
+          volHighIcon.classList.add('hidden');
+          volMuteIcon.classList.remove('hidden');
+        } else {
+          volHighIcon.classList.remove('hidden');
+          volMuteIcon.classList.add('hidden');
+        }
+      }
+
+      // Chế độ Glitch Hệ Thống
+      glitchToggleBtn.addEventListener('click', () => {
+        const active = document.body.classList.toggle('system-glitch-active');
+        if (active) {
+          glitchToggleBtn.classList.add('bg-red-950/60', 'border-red-500/50', 'text-red-200');
+          showToast('Cảnh báo: Đã kích hoạt nhiễu sóng Hệ Thống');
+        } else {
+          glitchToggleBtn.classList.remove('bg-red-950/60', 'border-red-500/50', 'text-red-200');
+          showToast('Đã khôi phục thị giác bình thường');
+        }
+      });
+
+      // Cuộn xuống lời bài hát trên thiết bị di động
+      toggleLyricsBtn.addEventListener('click', () => {
+        lyricsPanel.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Phím tắt Space để Phát/Tạm dừng
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
+
+      // ==========================================
+      // CANVAS 1: VÒNG SÓNG ÂM TRĂNG MÁU QUANH BÌA
+      // ==========================================
+      const visCanvas = document.getElementById('visualizerCanvas');
+      const visCtx = visCanvas.getContext('2d');
+
+      function resizeVisCanvas() {
+        const rect = visCanvas.getBoundingClientRect();
+        visCanvas.width = rect.width * window.devicePixelRatio;
+        visCanvas.height = rect.height * window.devicePixelRatio;
+      }
+      resizeVisCanvas();
+      window.addEventListener('resize', resizeVisCanvas);
+
+      // ==========================================
+      // CANVAS 2: HẠT TRO TÀN & ĐOM ĐÓM ĐỎ NỀN
+      // ==========================================
+      const bgCanvas = document.getElementById('bgCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let particles = [];
+
+      function resizeBgCanvas() {
+        bgCanvas.width = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+      }
+      resizeBgCanvas();
+      window.addEventListener('resize', resizeBgCanvas);
+
+      function createParticles() {
+        particles = [];
+        const count = Math.min(75, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * bgCanvas.width,
+            y: Math.random() * bgCanvas.height,
+            radius: Math.random() * 2.2 + 0.6,
+            speedY: -(Math.random() * 0.65 + 0.15),
+            speedX: (Math.random() - 0.5) * 0.4,
+            alpha: Math.random() * 0.6 + 0.15,
+            isCrimson: Math.random() > 0.35
+          });
+        }
+      }
+      createParticles();
+
+      // Vòng lặp hoạt họa chính (Visualizer + Hạt tro tàn)
+      let phase = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        phase += 0.045;
+
+        // 1. Vẽ hạt tro tàn nền
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        const speedMultiplier = audio.paused ? 1 : 2.3;
+
+        particles.forEach((p) => {
+          p.y += p.speedY * speedMultiplier;
+          p.x += p.speedX + Math.sin(phase * 0.5 + p.y * 0.01) * 0.2;
+
+          if (p.y < -10) {
+            p.y = bgCanvas.height + 10;
+            p.x = Math.random() * bgCanvas.width;
+          }
+          if (p.x < -10) p.x = bgCanvas.width + 10;
+          if (p.x > bgCanvas.width + 10) p.x = -10;
+
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          bgCtx.fillStyle = p.isCrimson
+            ? `rgba(220, 38, 38, ${p.alpha})`
+            : `rgba(226, 232, 240, ${p.alpha * 0.65})`;
+          bgCtx.fill();
+        });
+
+        // 2. Lấy dữ liệu tần số âm thanh hoặc mô phỏng
+        let freqValues = new Array(NUM_BARS).fill(12);
+        if (!audio.paused) {
+          if (audioSourceConnected && analyser && dataArray) {
+            analyser.getByteFrequencyData(dataArray);
+            const hasSignal = dataArray.some(v => v > 0);
+            if (hasSignal) {
+              for (let i = 0; i < NUM_BARS; i++) {
+                const idx = Math.floor((i / NUM_BARS) * (dataArray.length * 0.75));
+                freqValues[i] = dataArray[idx] || 15;
+              }
+            } else {
+              // Fallback nếu stream CORS trả về 0
+              for (let i = 0; i < NUM_BARS; i++) {
+                freqValues[i] = 45 + Math.sin(phase * 2.2 + i * 0.45) * 40 + Math.cos(phase * 3.5 - i * 0.3) * 35;
+              }
+            }
+          } else {
+            for (let i = 0; i < NUM_BARS; i++) {
+              freqValues[i] = 45 + Math.sin(phase * 2.2 + i * 0.45) * 40 + Math.cos(phase * 3.5 - i * 0.3) * 35;
+            }
+          }
+        }
+
+        // Cập nhật thanh Equalizer ngang
+        for (let i = 0; i < NUM_BARS; i++) {
+          const pct = Math.max(12, Math.min(100, (freqValues[i] / 255) * 100));
+          eqBars[i].style.height = `${pct}%`;
+        }
+
+        // 3. Vẽ vòng hào quang sóng âm quanh ảnh bìa
+        visCtx.clearRect(0, 0, visCanvas.width, visCanvas.height);
+        const cx = visCanvas.width / 2;
+        const cy = visCanvas.height / 2;
+        const baseRadius = Math.min(cx, cy) * 0.66;
+
+        visCtx.save();
+        visCtx.translate(cx, cy);
+
+        // Vòng tròn chỉ báo mờ
+        visCtx.beginPath();
+        visCtx.arc(0, 0, baseRadius, 0, Math.PI * 2);
+        visCtx.strokeStyle = 'rgba(220, 38, 38, 0.22)';
+        visCtx.lineWidth = 1.5 * window.devicePixelRatio;
+        visCtx.stroke();
+
+        // Các tia sóng âm tỏa tròn
+        const totalSpikes = 64;
+        for (let i = 0; i < totalSpikes; i++) {
+          const angle = (i / totalSpikes) * Math.PI * 2 + phase * 0.15;
+          const val = freqValues[i % NUM_BARS] || 10;
+          const spikeLen = (val / 255) * (baseRadius * 0.34);
+
+          const x1 = Math.cos(angle) * (baseRadius + 2);
+          const y1 = Math.sin(angle) * (baseRadius + 2);
+          const x2 = Math.cos(angle) * (baseRadius + 4 + spikeLen);
+          const y2 = Math.sin(angle) * (baseRadius + 4 + spikeLen);
+
+          visCtx.beginPath();
+          visCtx.moveTo(x1, y1);
+          visCtx.lineTo(x2, y2);
+          visCtx.strokeStyle = i % 4 === 0
+            ? 'rgba(248, 250, 252, 0.7)'
+            : 'rgba(220, 38, 38, 0.78)';
+          visCtx.lineWidth = 2 * window.devicePixelRatio;
+          visCtx.lineCap = 'round';
+          visCtx.stroke();
+        }
+        visCtx.restore();
+      }
+
+      animate();
+    });
+  </script>
+</body>
+</html>
